@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>vabi Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <img src="../assets/logo.svg" alt="vabi" width="28" height="28">
+        <span class="title">vabi</span>
+      </div>
+      <span class="version">v1.0.0</span>
+    </div>
+
+    <!-- Master Switch Card -->
+    <div class="master-toggle-card" id="master-toggle-card">
+      <div class="master-label-group">
+        <span class="master-title">vabi Status</span>
+        <span class="master-desc" id="master-status-text">Active</span>
+      </div>
+      <label class="switch large">
+        <input type="checkbox" id="pop-extension-enabled" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Microphone status card -->
+    <div class="mic-status-card" id="mic-status-card">
+      <div class="status-indicator" id="status-dot"></div>
+      <div class="status-info">
+        <div class="status-title" id="status-title">Checking Mic...</div>
+        <div class="status-desc" id="status-desc">Verifying microphone permissions.</div>
+      </div>
+      <button class="status-btn" id="btn-fix-mic" style="display: none;">Grant</button>
+    </div>
+
+    <div class="section-title">Extension Settings</div>
+
+    <!-- Settings list -->
+    <div class="settings-list">
+      <div class="setting-item">
+        <div class="setting-label-group">
+          <span class="setting-name">Voice Language</span>
+          <span class="setting-desc">Use auto for mixed-language speech</span>
+        </div>
+        <select id="pop-lang" class="custom-select">
+          <option value="auto">Auto detect languages</option>
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="ml-IN">Malayalam (മലയാളം)</option>
+          <option value="hi-IN">Hindi (हिन्दी)</option>
+          <option value="ar-SA">Arabic (العربية)</option>
+          <option value="ur-PK">Urdu (اردو)</option>
+        </select>
+      </div>
+
+      <div class="setting-item flex-row">
+        <div class="setting-label-group">
+          <span class="setting-name">Auto Punctuation</span>
+          <span class="setting-desc">Add formatting & spacing</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="pop-punct">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item flex-row">
+        <div class="setting-label-group">
+          <span class="setting-name">Auto Start Widget</span>
+          <span class="setting-desc">Show panel automatically on focus</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="pop-autostart">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span>vabi &copy; 2026. Voice to text.</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

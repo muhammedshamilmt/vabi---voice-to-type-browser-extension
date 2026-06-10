@@ -1,0 +1,467 @@
+/* VoiceFlow Pill Widget CSS - Loaded inside isolated Shadow DOM */
+
+:host {
+  all: initial;
+  display: block;
+  box-sizing: border-box;
+  color-scheme: light dark;
+}
+
+*, *:before, *:after {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Main Capsule/Pill Container */
+.voiceflow-panel-container {
+  width: 340px;
+  height: 68px;
+  border-radius: 34px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2147483647; /* Hover above all content */
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.02),
+    0 15px 35px rgba(26, 115, 232, 0.09); /* subtle premium blue glow */
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: #000000;
+  transition: 
+    opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s ease;
+  user-select: none;
+}
+
+.voiceflow-panel-container.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.voiceflow-panel-container.listening-glow {
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.05),
+    0 15px 40px rgba(255, 59, 48, 0.15); /* stronger red glow during recording */
+}
+
+/* Pill Inner Layout */
+.voiceflow-pill-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Left: Avatar Styling */
+.voiceflow-avatar-container {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.voiceflow-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Small custom blue logo badge overlay */
+.voiceflow-avatar-badge {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #1a73e8;
+  border: 1.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Middle: Info Section */
+.voiceflow-info-section {
+  flex-grow: 1;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.voiceflow-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+}
+
+.voiceflow-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #000000;
+  letter-spacing: -0.2px;
+}
+
+.voiceflow-subtitle {
+  font-size: 11.5px;
+  color: #7a7a7a;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+/* Hover Action Icons (Clear & Settings) */
+.voiceflow-hover-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: translateX(-5px);
+  pointer-events: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Reveal action buttons on hovering the main pill widget */
+.voiceflow-panel-container:hover .voiceflow-hover-actions {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.vf-action-btn {
+  background: #f5f5f5;
+  border: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555555;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.vf-action-btn:hover {
+  background: #e0e0e0;
+  color: #000000;
+}
+
+.vf-action-btn.active {
+  background: #1a73e8;
+  color: #ffffff;
+}
+
+/* Right: Soundwave Toggle Button */
+.voiceflow-wave-btn-wrapper {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voiceflow-wave-btn {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.voiceflow-wave-btn:hover {
+  background-color: rgba(26, 115, 232, 0.05);
+}
+
+.voiceflow-wave-btn:active {
+  background-color: rgba(26, 115, 232, 0.1);
+}
+
+.wave-bar {
+  width: 3px;
+  background-color: #1a73e8; /* matches the blue visualizer in the image */
+  border-radius: 20px;
+  transition: height 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.voiceflow-wave-btn.listening .wave-bar {
+  background-color: #ff3b30; /* red color when listening */
+}
+
+.voiceflow-wave-btn.listening:hover {
+  background-color: rgba(255, 59, 48, 0.05);
+}
+
+/* Standard idle bar heights to match the image layout exactly */
+.wave-bar:nth-child(1) { height: 4px; }
+.wave-bar:nth-child(2) { height: 10px; }
+.wave-bar:nth-child(3) { height: 16px; }
+.wave-bar:nth-child(4) { height: 10px; }
+.wave-bar:nth-child(5) { height: 4px; }
+
+/* Jump animation during active recording */
+.voiceflow-wave-btn.speaking .wave-bar {
+  animation: wave-play 0.7s ease-in-out infinite alternate;
+}
+
+.voiceflow-wave-btn.speaking .wave-bar:nth-child(1) { animation-delay: 0.1s; animation-duration: 0.4s; }
+.voiceflow-wave-btn.speaking .wave-bar:nth-child(2) { animation-delay: 0.25s; animation-duration: 0.6s; }
+.voiceflow-wave-btn.speaking .wave-bar:nth-child(3) { animation-delay: 0.0s; animation-duration: 0.5s; }
+.voiceflow-wave-btn.speaking .wave-bar:nth-child(4) { animation-delay: 0.35s; animation-duration: 0.65s; }
+.voiceflow-wave-btn.speaking .wave-bar:nth-child(5) { animation-delay: 0.15s; animation-duration: 0.45s; }
+
+@keyframes wave-play {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.7); }
+}
+
+/* Floating Transcript Speech Bubble (sits above the pill) */
+.voiceflow-bubble {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 340px;
+  max-height: 110px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  padding: 14px;
+  color: #1a1a1a;
+  font-size: 13px;
+  line-height: 1.55;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.02);
+  opacity: 0;
+  pointer-events: none;
+  overflow-y: auto;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  scroll-behavior: smooth;
+}
+
+.voiceflow-bubble.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.voiceflow-bubble::-webkit-scrollbar {
+  width: 4px;
+}
+.voiceflow-bubble::-webkit-scrollbar-track {
+  background: transparent;
+}
+.voiceflow-bubble::-webkit-scrollbar-thumb {
+  background: #eaeaea;
+  border-radius: 10px;
+}
+
+.voiceflow-transcript-placeholder {
+  color: #888888;
+  font-style: italic;
+}
+
+.voiceflow-transcript {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.voiceflow-transcript .final-text {
+  color: #000000;
+  font-weight: 500;
+}
+
+.voiceflow-transcript .interim-text {
+  color: #7a7a7a;
+  font-style: italic;
+}
+
+/* Quick Settings Dropdown (Floating Card above the pill) */
+.voiceflow-settings-dropdown {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  padding: 14px;
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 310px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.02);
+  z-index: 2147483646;
+  animation: slide-up-settings 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.voiceflow-settings-dropdown.active {
+  display: flex;
+}
+
+@keyframes slide-up-settings {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.setting-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.setting-item label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.setting-item select {
+  background: #fcfcfc;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  color: #000000;
+  padding: 8px;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.setting-item select:focus {
+  border-color: #1a73e8;
+}
+
+.setting-item.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.setting-item.checkbox input[type="checkbox"] {
+  accent-color: #1a73e8;
+  cursor: pointer;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.setting-item.checkbox label {
+  text-transform: none;
+  font-size: 12px;
+  color: #333333;
+  letter-spacing: 0;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+}
+
+/* Micro-notification toast */
+.voiceflow-toast {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a73e8;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 2147483645;
+}
+
+.voiceflow-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(5px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .voiceflow-panel-container,
+  .voiceflow-bubble,
+  .voiceflow-settings-dropdown {
+    background: #111111;
+    border-color: #2a2a2a;
+    color: #ffffff;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.45),
+      0 1px 3px rgba(255, 255, 255, 0.04),
+      0 15px 35px rgba(255, 255, 255, 0.04);
+  }
+
+  .voiceflow-name,
+  .voiceflow-transcript .final-text {
+    color: #ffffff;
+  }
+
+  .voiceflow-subtitle,
+  .voiceflow-transcript-placeholder,
+  .voiceflow-transcript .interim-text,
+  .setting-item label {
+    color: #a0a0a0;
+  }
+
+  .voiceflow-avatar {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .voiceflow-avatar-badge {
+    border-color: #111111;
+  }
+
+  .vf-action-btn {
+    background: #1f1f1f;
+    color: #d0d0d0;
+  }
+
+  .vf-action-btn:hover {
+    background: #2a2a2a;
+    color: #ffffff;
+  }
+
+  .setting-item select {
+    background: #1a1a1a;
+    border-color: #333333;
+    color: #ffffff;
+  }
+
+  .setting-item.checkbox label {
+    color: #e8e8e8;
+  }
+
+  .voiceflow-bubble::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+  }
+}

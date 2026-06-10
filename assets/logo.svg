@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="vabi-title">
+  <title id="vabi-title">vabi - voice to text</title>
+  <rect width="128" height="128" rx="28" fill="#000000"/>
+
+  <path d="M38 63c0-16.6 11.2-30 25-30v60c-13.8 0-25-13.4-25-30z" fill="#ffffff"/>
+  <rect x="60" y="33" width="7" height="60" fill="#000000"/>
+  <path d="M38 50h10" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M38 61h10" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M38 72h10" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+
+  <path d="M70 34h22l16 16v40c0 4.4-3.6 8-8 8H70V34z" fill="#ffffff"/>
+  <path d="M92 34v14c0 2.2 1.8 4 4 4h12" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M80 64h22" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M80 75h22" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M80 86h18" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+
+  <path d="M29 77c0 16.6 13.4 30 30 30h9" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M64 98v17" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M51 116h27" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+</svg>
